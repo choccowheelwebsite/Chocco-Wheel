@@ -1,0 +1,6 @@
+{
+  "name": "Chocco Wheel",
+  "description": "Slow Fermented, Heart Crafted Bakehouse featuring artisan sourdough, pastries, cakes, hot foods, and beverages across Mannarkkad, Kalladikode, and Mundur branches.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,246 @@
+import { useState } from 'react';
+import contentData from './data/content.json';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { NewsBanner } from './components/NewsBanner';
+import { ProductCatalog, ProductItem } from './components/ProductCatalog';
+import { FindUsModal, Branch } from './components/FindUsModal';
+import { CartDrawer } from './components/CartDrawer';
+import { CheckoutModal, CheckoutItem } from './components/CheckoutModal';
+import { Footer } from './components/Footer';
+
+export default function App() {
+  const { brand, branches, categories, products } = contentData;
+
+  // Search and Category filter state
+  const [searchTerm, setSearchTerm] = useState('');
+  const [activeCategory, setActiveCategory] = useState('All Items');
+
+  // Modals and Drawer state
+  const [isFindUsOpen, setIsFindUsOpen] = useState(false);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+
+  // Cart state
+  const [cartItems, setCartItems] = useState<CheckoutItem[]>([
+    {
+      id: 1,
+      name: 'Belgian Dark Chocolate Ganache Cake',
+      price: 600.0,
+      qty: 1,
+    },
+  ]);
+
+  // Specific item checkout (for Buy Now button) or Cart checkout
+  const [checkoutTargetItems, setCheckoutTargetItems] = useState<CheckoutItem[]>([]);
+  const [checkoutPresetTotal, setCheckoutPresetTotal] = useState<number>(600.0);
+
+  // Toast feedback
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => {
+      setToastMessage(null);
+    }, 3500);
+  };
+
+  // Add to Cart handler
+  const handleAddToCart = (product: ProductItem) => {
+    setCartItems((prev) => {
+      const existing = prev.find((item) => item.id === product.id);
+      if (existing) {
+        return prev.map((item) =>
+          item.id === product.id ? { ...item, qty: item.qty + 1 } : item
+        );
+      }
+      return [
+        ...prev,
+        {
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          qty: 1,
+        },
+      ];
+    });
+    showToast(`Added '${product.name}' to your basket!`);
+  };
+
+  // Update Cart Quantity
+  const handleUpdateQty = (id: number, delta: number) => {
+    setCartItems((prev) =>
+      prev
+        .map((item) => {
+          if (item.id === id) {
+            const newQty = item.qty + delta;
+            return newQty > 0 ? { ...item, qty: newQty } : null;
+          }
+          return item;
+        })
+        .filter(Boolean) as CheckoutItem[]
+    );
+  };
+
+  // Remove from Cart
+  const handleRemoveFromCart = (id: number) => {
+    setCartItems((prev) => prev.filter((item) => item.id !== id));
+    showToast('Item removed from basket.');
+  };
+
+  // Direct "Buy Now" handler on a single product
+  const handleBuyNow = (product: ProductItem) => {
+    setCheckoutTargetItems([
+      {
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        qty: 1,
+      },
+    ]);
+    setCheckoutPresetTotal(product.price);
+    setIsCheckoutOpen(true);
+  };
+
+  // Order from News Banner ("Grand Valrhona Chocco Wheel")
+  const handleOrderNewsBanner = () => {
+    setCheckoutTargetItems([
+      {
+        id: 999,
+        name: 'The Grand Valrhona Chocco Wheel (72h Brioche Crown)',
+        price: brand.newsBanner.price,
+        qty: 1,
+      },
+    ]);
+    setCheckoutPresetTotal(brand.newsBanner.price);
+    setIsCheckoutOpen(true);
+  };
+
+  // Checkout from Cart Drawer
+  const handleProceedCartCheckout = () => {
+    setCheckoutTargetItems(cartItems);
+    const sum = cartItems.reduce((acc, it) => acc + it.price * it.qty, 0);
+    setCheckoutPresetTotal(sum || 600.0);
+    setIsCheckoutOpen(true);
+  };
+
+  const scrollToCatalog = () => {
+    const el = document.getElementById('products-section');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <div className="relative min-h-screen bg-[#fbf9f5] text-[#1b1c1a] selection:bg-[#ffdad3] selection:text-[#220412]">
+      {/* Ambient Glowing Color Orbs */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div className="orb w-[500px] h-[500px] bg-[#3c1828]/18 top-[-10%] left-[-8%]"></div>
+        <div className="orb w-[650px] h-[650px] bg-[#8d4d3f]/18 top-[25%] right-[-12%]"></div>
+        <div className="orb w-[550px] h-[550px] bg-[#d97736]/12 top-[60%] left-[-10%]"></div>
+        <div className="orb w-[600px] h-[600px] bg-[#3c1828]/12 bottom-[-10%] right-[-5%]"></div>
+      </div>
+
+      {/* Top Navbar */}
+      <Navbar
+        cartCount={cartItems.reduce((sum, it) => sum + it.qty, 0)}
+        onOpenCart={() => setIsCartOpen(true)}
+        onOpenFindUs={() => setIsFindUsOpen(true)}
+        searchTerm={searchTerm}
+        onSearchChange={setSearchTerm}
+      />
+
+      <main>
+        {/* Hero Section */}
+        <Hero
+          heroImage={brand.heroImage}
+          onExploreProducts={scrollToCatalog}
+          onFilterCustomCakes={() => {
+            setActiveCategory('Customized cakes');
+            scrollToCatalog();
+          }}
+          onBuyFeatured={() => {
+            setCheckoutTargetItems([
+              {
+                id: 501,
+                name: brand.featuredProduct.title,
+                price: brand.featuredProduct.price,
+                qty: 1,
+              },
+            ]);
+            setCheckoutPresetTotal(brand.featuredProduct.price);
+            setIsCheckoutOpen(true);
+          }}
+        />
+
+        {/* Latest News Banner */}
+        <NewsBanner
+          news={brand.newsBanner}
+          onOrderNewsItem={handleOrderNewsBanner}
+          onScrollToCatalog={scrollToCatalog}
+        />
+
+        {/* Products Catalog (Honoring Grain, Water, and Time section is removed per instructions) */}
+        <ProductCatalog
+          products={products as ProductItem[]}
+          categories={categories}
+          activeCategory={activeCategory}
+          onSelectCategory={setActiveCategory}
+          searchTerm={searchTerm}
+          onClearSearch={() => setSearchTerm('')}
+          onAddToCart={handleAddToCart}
+          onBuyNow={handleBuyNow}
+        />
+      </main>
+
+      {/* Footer */}
+      <Footer
+        onOpenFindUs={() => setIsFindUsOpen(true)}
+        onFilterCategory={(cat) => {
+          setActiveCategory(cat);
+          scrollToCatalog();
+        }}
+      />
+
+      {/* Interactive Find Us Modal (Mannarkkad, Kalladikode, Mundur) */}
+      <FindUsModal
+        isOpen={isFindUsOpen}
+        onClose={() => setIsFindUsOpen(false)}
+        branches={branches as Branch[]}
+      />
+
+      {/* Shopping Basket Drawer */}
+      <CartDrawer
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        items={cartItems}
+        onUpdateQty={handleUpdateQty}
+        onRemoveItem={handleRemoveFromCart}
+        onProceedToCheckout={handleProceedCartCheckout}
+      />
+
+      {/* The Buy / Checkout Details Modal (strictly following image.png) */}
+      <CheckoutModal
+        isOpen={isCheckoutOpen}
+        onClose={() => setIsCheckoutOpen(false)}
+        items={checkoutTargetItems}
+        defaultTotal={checkoutPresetTotal}
+        onSuccess={({ name, branch, total }) => {
+          showToast(`Order created for ${name} at ${branch} branch (₹${total.toFixed(2)})!`);
+        }}
+      />
+
+      {/* Floating Toast Notification */}
+      {toastMessage && (
+        <div className="fixed bottom-6 right-6 z-50 glass-card bg-white/95 text-[#220412] border border-[#8d4d3f]/30 px-5 py-3.5 rounded-full shadow-2xl flex items-center gap-3 animate-slide-up shadow-[#3c1828]/15">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#8d4d3f] animate-ping"></span>
+          <span className="text-xs sm:text-sm font-semibold">{toastMessage}</span>
+          <button
+            onClick={() => setToastMessage(null)}
+            className="text-[#827377] hover:text-[#220412] cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[16px]">close</span>
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
