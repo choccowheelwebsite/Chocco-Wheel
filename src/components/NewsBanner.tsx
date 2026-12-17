@@ -69,7 +69,7 @@ export const NewsBanner: React.FC<NewsBannerProps> = ({
               </div>
               <div className="text-3xl lg:text-4xl font-serif font-bold text-white flex items-baseline gap-1">
                 <span>₹{news.price.toFixed(2)}</span>
-                <span className="text-sm text-[#dbdad6] font-normal">/ wheel</span>
+                <span className="text-sm text-[#dbdad6] font-normal">/ Plate</span>
               </div>
             </div>
 

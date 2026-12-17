@@ -3,14 +3,14 @@ import React from 'react';
 interface HeroProps {
   heroImage: string;
   onExploreProducts: () => void;
-  onFilterCustomCakes: () => void;
+  onBookCustomCake: () => void;
   onBuyFeatured: () => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({
   heroImage,
   onExploreProducts,
-  onFilterCustomCakes,
+  onBookCustomCake,
   onBuyFeatured,
 }) => {
   return (
@@ -44,7 +44,7 @@ export const Hero: React.FC<HeroProps> = ({
                 Explore Menu
               </button>
               <button
-                onClick={onFilterCustomCakes}
+                onClick={onBookCustomCake}
                 className="inline-flex items-center justify-center px-7 sm:px-8 py-3.5 sm:py-4 rounded-full border-[1.5px] border-[#3c1828] text-[#3c1828] hover:bg-[#3c1828]/5 text-sm sm:text-base font-semibold transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer"
               >
                 Book Custom Cake
@@ -90,17 +90,17 @@ export const Hero: React.FC<HeroProps> = ({
                   <div className="absolute bottom-4 inset-x-4 p-4 rounded-xl bg-white/95 backdrop-blur-md border border-white/60 shadow-lg flex items-center justify-between gap-3">
                     <div>
                       <div className="text-sm sm:text-base font-bold text-[#220412]">
-                        Chocco Wheel Signature Shawarma Roll
+                        Shawarma Kuboos Roll
                       </div>
                       <div className="text-xs text-[#8d4d3f] font-medium">
-                        Layers of Rich Chicken &amp; Sauce and other
+                        Crispy Chicken, Fresh Veggies &amp; Signature Sauce
                       </div>
                     </div>
                     <button
                       onClick={onBuyFeatured}
                       className="px-4 py-2 rounded-full bg-[#8d4d3f] text-white text-xs font-bold shadow hover:bg-[#3c1828] transition-colors shrink-0 cursor-pointer"
                     >
-                      Buy ₹90
+                      Buy ₹100
                     </button>
                   </div>
                 </div>

@@ -139,6 +139,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       ? items.map((it) => `${it.name} (x${it.qty})`).join(', ')
       : 'Chocco Wheel Artisan Selection';
 
+    // Remember the customer's phone for future presets (e.g. custom cake booking).
+    try {
+      window.localStorage.setItem('choccoWheelCustomerPhone', customerPhone);
+    } catch {
+      // Storage may be unavailable (private mode); ignore.
+    }
+
     // 2. Log order details (non-blocking) to the Google Sheets Web App endpoint.
     logOrderToSheets({
       branch,

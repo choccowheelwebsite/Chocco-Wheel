@@ -8,6 +8,7 @@ import { FindUsModal, Branch } from './components/FindUsModal';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal, CheckoutItem } from './components/CheckoutModal';
 import { Footer } from './components/Footer';
+import { WhatsAppWidget } from './components/WhatsAppWidget';
 
 export default function App() {
   const { brand, branches, categories, products } = contentData;
@@ -127,7 +128,7 @@ export default function App() {
     setCheckoutTargetItems([
       {
         id: 999,
-        name: 'Shawarma Roll (72h Brioche Crown)',
+        name: 'High Protein Power Bowl',
         price: brand.newsBanner.price,
         qty: 1,
       },
@@ -149,6 +150,35 @@ export default function App() {
   const scrollToCatalog = () => {
     const el = document.getElementById('products-section');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  // Book Custom Cake: open WhatsApp chat for the main number with a preset format.
+  const handleBookCustomCake = () => {
+    let savedPhone = '';
+    try {
+      savedPhone = window.localStorage.getItem('choccoWheelCustomerPhone') || '';
+    } catch {
+      // Storage may be unavailable; fall back to a blank contact number.
+    }
+
+    const message = [
+      'Booking Custom Cake',
+      'Weight: 1Kg / 1/2 Kg / etc.',
+      'Layer:',
+      'Any Writing:',
+      'Extra Requirements:',
+      'Address:',
+      `Contact Number:${savedPhone ? ` ${savedPhone}` : ''}`,
+      'When Cake is Needed:',
+      '',
+      'Thank you for choosing Chocco Wheel Bake House! Please confirm my custom cake booking and share the price and availability.',
+    ].join('\n');
+
+    window.open(
+      `https://wa.me/919961563339?text=${encodeURIComponent(message)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
   return (
@@ -175,10 +205,7 @@ export default function App() {
         <Hero
           heroImage={brand.heroImage}
           onExploreProducts={scrollToCatalog}
-          onFilterCustomCakes={() => {
-            setActiveCategory('Customized cakes');
-            scrollToCatalog();
-          }}
+          onBookCustomCake={handleBookCustomCake}
           onBuyFeatured={() => {
             setCheckoutTargetItems([
               {
@@ -256,9 +283,12 @@ export default function App() {
         }}
       />
 
+      {/* Floating WhatsApp Branch Chat Widget */}
+      <WhatsAppWidget branches={branches} />
+
       {/* Floating Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 glass-card bg-white/95 text-[#220412] border border-[#8d4d3f]/30 px-5 py-3.5 rounded-full shadow-2xl flex items-center gap-3 animate-slide-up shadow-[#3c1828]/15">
+        <div className="fixed bottom-24 right-6 z-50 glass-card bg-white/95 text-[#220412] border border-[#8d4d3f]/30 px-5 py-3.5 rounded-full shadow-2xl flex items-center gap-3 animate-slide-up shadow-[#3c1828]/15">
           <span className="w-2.5 h-2.5 rounded-full bg-[#8d4d3f] animate-ping"></span>
           <span className="text-xs sm:text-sm font-semibold">{toastMessage}</span>
           <button

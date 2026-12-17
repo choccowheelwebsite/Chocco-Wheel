@@ -10,21 +10,21 @@
     "heroSubheading": "Delicious range of signature cakes, customized celebration cakes, oven-fresh pastries, mouthwatering hot savouries, burgers, and refreshing beverages across Mannarkkad, Kalladikode, and Mundur.",
     "newsBanner": {
       "tag": "Chocco Wheel Signature Special",
-      "title": "The Grand Announcement: Pure Chocolate Delight",
-      "description": "The crowd-favorite masterpiece: multi-layered dark Chocolate sponge, silky chocolate ganache, and golden crisp flakes. Perfect for your family celebrations, birthdays, and parties across Palakkad.",
-      "price": 600.00,
+      "title": "The Grand Announcement: High Protein Power Bowl",
+      "description": "Fuel your day with our protein-packed bowl: tender grilled chicken, a sunny-side egg, fresh broccoli, carrots, and a squeeze of lime. Wholesome, filling, and freshly made to order across Palakkad.",
+      "price": 175.00,
       "features": [
-        "Pure Chocolate & Delicious Flavor",
-        "Freshly Baked to Order",
+        "High Protein & Wholesome",
+        "Freshly Made to Order",
         "Free Local Delivery within 3 km"
       ],
-      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuB_GiH1Zk8o7MgiWUZ8Ng1flCnxL23K4FmHobTr1sCzyNYL_E92qHALfkNT6psB4qub87c5B8QDUWVUbN6Oh6VgFsDhxvBVKesBLWlb6hgxTcvxUtWGj91EPFx1EuIrxrKrbyEyBsH7Anow7oO2DOE26j8UfmFfnfWm6Gw5uVYE70EPmh40aREj_56Dyqc8nVUhF_pYNK-XStgrFHQJQryAn-11Y3WNA98RMLcbxXcoG4F9QtuHs3V0"
+      "image": "Image/Hot Food/High Protien.png"
     },
-    "heroImage": "https://lh3.googleusercontent.com/aida-public/AB6AXuDN9Y3fjtt9Uz0OP1UIG7RGuFkZPtvnFA2ERMo6zkAtaxPG-i2tYRQHbNSYqB9dybav0HAKFAywlwQCLFO6Yu59wcWuv0StpZvv_iDGle2spW4uR7lkyN5pDrPuuZmJ5kbm-6oYsLLqg6YP3mqUuXUfZY65eS7f3ilk8WfesmKOIxltCNtO3m1PkurGBkFiapyvm5FaSADvug05eBSdmj3moLrCbyE3mxdKI4yxyu-nfcJenQ0fPpSf",
+    "heroImage": "Image/Hot Food/Shawarma Kuboos Roll.jpg",
     "featuredProduct": {
-      "title": "Chocco Wheel Signature Shawarma Roll",
-      "sub": "Layers of Rich Cocoa & Silky Ganache",
-      "price": 90.00
+      "title": "Shawarma Kuboos Roll",
+      "sub": "Crispy Chicken, Fresh Veggies & Signature Sauce",
+      "price": 100.00
     }
   },
   "branches": [
@@ -1190,7 +1190,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Beverages/Pineapple Juice.jpg"
+      "image": "Image/Beverages/Pineapple Juice.jpg"
     },
     {
       "id": 194,
@@ -1298,7 +1298,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Meet-CCO",
-      "image": "Image/Meet-CCO/പാൽ പത്തിരിയും ബീഫും.jpg"
+      "image": "Image/Meet-CCO/പാൽ പത്തരിയും ബീഫും.jpg"
     },
     {
       "id": 203,
