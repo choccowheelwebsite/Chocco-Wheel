@@ -90,17 +90,17 @@ export const Hero: React.FC<HeroProps> = ({
                   <div className="absolute bottom-4 inset-x-4 p-4 rounded-xl bg-white/95 backdrop-blur-md border border-white/60 shadow-lg flex items-center justify-between gap-3">
                     <div>
                       <div className="text-sm sm:text-base font-bold text-[#220412]">
-                        Chocco Wheel Signature Truffle Cake
+                        Chocco Wheel Signature Shawarma Roll
                       </div>
                       <div className="text-xs text-[#8d4d3f] font-medium">
-                        Layers of Rich Cocoa &amp; Silky Ganache
+                        Layers of Rich Chicken &amp; Sauce and other
                       </div>
                     </div>
                     <button
                       onClick={onBuyFeatured}
                       className="px-4 py-2 rounded-full bg-[#8d4d3f] text-white text-xs font-bold shadow hover:bg-[#3c1828] transition-colors shrink-0 cursor-pointer"
                     >
-                      Buy ₹600
+                      Buy ₹90
                     </button>
                   </div>
                 </div>

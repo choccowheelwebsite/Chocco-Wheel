@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export interface ProductItem {
   id: number;
@@ -23,6 +23,29 @@ interface ProductCatalogProps {
   onBuyNow: (product: ProductItem) => void;
 }
 
+type CatalogBreakpoint = 'mobile' | 'tablet' | 'laptop';
+
+interface CatalogPageConfig {
+  batchSize: number;
+  triggerIndex: number;
+}
+
+// Progressive lazy-loading rules per screen width (grid columns stay as-is):
+// - laptop (>=1024px, 3-col): 9 initially; trigger once the row with items 4-6 is reached.
+// - tablet (>=640px,  2-col): 8 initially; trigger once the row with items 5-6 is reached.
+// - mobile (<640px,   1-col): 10 initially; trigger once item 8 is reached.
+const CATALOG_PAGE_CONFIG: Record<CatalogBreakpoint, CatalogPageConfig> = {
+  laptop: { batchSize: 9, triggerIndex: 3 },
+  tablet: { batchSize: 8, triggerIndex: 4 },
+  mobile: { batchSize: 10, triggerIndex: 7 },
+};
+
+const getCatalogBreakpoint = (width: number): CatalogBreakpoint => {
+  if (width >= 1024) return 'laptop';
+  if (width >= 640) return 'tablet';
+  return 'mobile';
+};
+
 export const ProductCatalog: React.FC<ProductCatalogProps> = ({
   products,
   categories,
@@ -46,6 +69,74 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
     return matchesCategory && matchesSearch;
   });
 
+  // --- Progressive lazy-loading (pagination) ---
+  const [breakpoint, setBreakpoint] = useState<CatalogBreakpoint>(() =>
+    typeof window === 'undefined' ? 'laptop' : getCatalogBreakpoint(window.innerWidth)
+  );
+  const { batchSize, triggerIndex } = CATALOG_PAGE_CONFIG[breakpoint];
+
+  const [visibleCount, setVisibleCount] = useState<number>(batchSize);
+  const [hasScrolled, setHasScrolled] = useState(false);
+  const triggerRef = useRef<HTMLDivElement | null>(null);
+  const batchSizeRef = useRef(batchSize);
+  batchSizeRef.current = batchSize;
+
+  // Keep the pagination size in sync when the screen crosses a breakpoint.
+  useEffect(() => {
+    const handleResize = () => setBreakpoint(getCatalogBreakpoint(window.innerWidth));
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Never unload already-visible items when the breakpoint changes.
+  useEffect(() => {
+    setVisibleCount((prev) => Math.max(prev, batchSize));
+  }, [batchSize]);
+
+  // Reset pagination when the active category or search query changes.
+  useEffect(() => {
+    setVisibleCount(batchSizeRef.current);
+  }, [activeCategory, searchTerm]);
+
+  // Only start auto-loading after the user actually scrolls, so the first
+  // paint always shows exactly the initial batch.
+  useEffect(() => {
+    const handleScroll = () => setHasScrolled(true);
+    window.addEventListener('scroll', handleScroll, { passive: true, once: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Load the next batch once the batch's trigger row scrolls into view.
+  useEffect(() => {
+    if (!hasScrolled) return;
+    if (visibleCount >= filteredProducts.length) return;
+
+    const node = triggerRef.current;
+    if (!node) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisibleCount(filteredProducts.length);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          setVisibleCount((prev) => Math.min(prev + batchSize, filteredProducts.length));
+        }
+      },
+      { root: null, rootMargin: '0px', threshold: 0 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasScrolled, visibleCount, batchSize, filteredProducts.length]);
+
+  const visibleProducts = filteredProducts.slice(0, visibleCount);
+  // The trigger is the 4th/5th/8th card of the most recently loaded batch.
+  const triggerPosition = visibleCount - batchSize + triggerIndex;
+
   return (
     <section className="py-10 lg:py-16 relative" id="products-section">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-12">
@@ -54,7 +145,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#8d4d3f] uppercase tracking-widest font-bold">
               <span className="material-symbols-outlined text-[16px]">menu_book</span>
-              <span>Bakehouse Catalog</span>
+              <span>Bakehouse Products</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#220412] tracking-tight mt-1">
               Handcrafted Bakehouse Selections
@@ -110,9 +201,10 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
         {/* Products Grid */}
         {filteredProducts.length > 0 ? (
           <div key={activeCategory} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredProducts.map((p, index) => (
+            {visibleProducts.map((p, index) => (
               <div
                 key={p.id}
+                ref={index === triggerPosition ? triggerRef : undefined}
                 style={{ animationDelay: `${Math.min(index * 0.05, 0.4)}s` }}
                 className="glass-card rounded-2xl overflow-hidden flex flex-col group border border-[#d3c2c7]/40 bg-white/70 animate-slide-up hover:border-[#8d4d3f]/40"
               >
@@ -135,9 +227,6 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
                       star
                     </span>
                     <span>{p.rating}</span>
-                    <span className="text-[#827377] text-[11px] font-normal">
-                      ({p.reviews})
-                    </span>
                   </div>
                 </div>
 

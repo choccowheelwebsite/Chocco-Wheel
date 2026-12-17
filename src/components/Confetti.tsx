@@ -2,22 +2,22 @@ import React, { useEffect, useState } from 'react';
 
 interface ConfettiPiece {
   id: number;
-  left: number; // percentage 0-100
+  left: number;
   color: string;
-  delay: number; // seconds
+  delay: number;
   size: number;
   shape: 'rect' | 'circle' | 'ribbon';
   duration: number;
 }
 
 const COLORS = [
-  '#8d4d3f', // terracotta
-  '#3c1828', // plum chocolate
-  '#f59e0b', // warm gold
-  '#10b981', // emerald
-  '#ec4899', // rose pink
-  '#f97316', // amber orange
-  '#ffd9e5', // soft blush
+  '#8d4d3f',
+  '#3c1828',
+  '#f59e0b',
+  '#10b981',
+  '#ec4899',
+  '#f97316',
+  '#ffd9e5',
 ];
 
 export const ConfettiEffect: React.FC<{ active: boolean }> = ({ active }) => {

@@ -22,17 +22,11 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="flex items-center justify-between px-4 sm:px-6 lg:px-12 max-w-[1320px] mx-auto h-20 gap-2 sm:gap-4">
         {/* Brand Logo */}
         <a href="#home" className="flex items-center gap-3 group shrink-0">
-          <div className="w-10 h-10 rounded-full bg-[#3c1828] text-[#fbf9f5] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-            <span className="material-symbols-outlined text-[22px]">bakery_dining</span>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-lg sm:text-2xl font-serif font-bold text-[#220412] tracking-tight leading-none">
-              Chocco Wheel
-            </span>
-            <span className="text-[10px] sm:text-xs font-semibold text-[#8d4d3f] tracking-widest uppercase mt-0.5">
-              Bake House
-            </span>
-          </div>
+          <img
+            src="https://ik.imagekit.io/ChoccowheelWEB/Chocco%20Logo%20title.jpg"
+            alt="Chocco Wheel Bake House"
+            className="h-12 w-auto object-contain group-hover:scale-105 transition-transform"
+          />
         </a>
 
         {/* Desktop Search Bar (hidden on mobile, visible on lg) */}

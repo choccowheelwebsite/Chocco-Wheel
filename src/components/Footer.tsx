@@ -125,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenFindUs, onFilterCategory }
 
         {/* Copyright */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#504447] gap-3">
-          <div>© 2026 Chocco Wheel Bake House. All rights reserved.</div>
+          <div>© 2026 Aman Fahim. N. All rights reserved.</div>
           <div className="flex items-center gap-4 sm:gap-6">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500"></span>

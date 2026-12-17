@@ -16,6 +16,10 @@ interface CheckoutModalProps {
   onSuccess: (details: { name: string; branch: string; total: number }) => void;
 }
 
+// Google Apps Script (Sheets) Web App endpoint that receives order payloads.
+const GOOGLE_SHEETS_ENDPOINT =
+  'https://script.google.com/macros/s/AKfycbw7Hmk43FOTj_OrBGjOgUlOi789lOS71S5CPkgWovnCDGGWXfPbOZx2cYRkSgbSW9Ae/exec';
+
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   isOpen,
   onClose,
@@ -51,7 +55,45 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // BUG FIX: order logging is now best-effort and non-blocking. Previously the
+  // handler `await`ed this fetch with no timeout, so a slow/stalled Apps Script
+  // endpoint left the button stuck on "Processing Order..." indefinitely.
+  const logOrderToSheets = (payload: Record<string, unknown>) => {
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+
+    fetch(GOOGLE_SHEETS_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      // BUG FIX: in `no-cors` mode the browser strips non-safelisted
+      // Content-Types such as `application/json`; `text/plain` guarantees the
+      // JSON body actually reaches the Apps Script `doPost` handler.
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    })
+      .catch((err) => {
+        // Logging must never surface an error or interrupt the customer's order.
+        console.error('Failed to log order to Google Sheets:', err);
+      })
+      .finally(() => window.clearTimeout(timeoutId));
+  };
+
+  const resetTransientState = () => {
+    setErrorMsg('');
+    setOrderConfirmed(false);
+    setWhatsappUrl('');
+    setIsSubmitting(false);
+  };
+
+  // BUG FIX: reset before closing so reopening the modal never briefly flashes
+  // the previous "Thank You" success screen.
+  const closeModal = () => {
+    resetTransientState();
+    onClose();
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!fullName.trim()) {
@@ -60,6 +102,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     }
     if (!phoneNumber.trim()) {
       setErrorMsg('Please enter your Phone Number.');
+      return;
+    }
+    // BUG FIX: reject obviously invalid phone numbers that the native `required`
+    // attribute happily accepts (e.g. a single character or letters).
+    if (phoneNumber.replace(/\D/g, '').length < 10) {
+      setErrorMsg('Please enter a valid Phone Number (at least 10 digits).');
       return;
     }
     if (!selectedBranch) {
@@ -91,27 +139,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       ? items.map((it) => `${it.name} (x${it.qty})`).join(', ')
       : 'Chocco Wheel Artisan Selection';
 
-    // 2. Log order details to Google Sheets Web App endpoint
-    const GOOGLE_SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw7Hmk43FOTj_OrBGjOgUlOi789lOS71S5CPkgWovnCDGGWXfPbOZx2cYRkSgbSW9Ae/exec';
-    
-    try {
-      await fetch(GOOGLE_SHEETS_ENDPOINT, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          branch: branch,
-          customerName: customerName,
-          customerPhone: customerPhone,
-          items: itemsDescription,
-          totalPrice: totalPrice,
-        }),
-      });
-    } catch (err) {
-      console.error('Failed to log order to Google Sheets:', err);
-    }
+    // 2. Log order details (non-blocking) to the Google Sheets Web App endpoint.
+    logOrderToSheets({
+      branch,
+      customerName,
+      customerPhone,
+      items: itemsDescription,
+      totalPrice,
+    });
 
     // Format item lines for WhatsApp message
     let itemLines = '';
@@ -135,7 +170,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       `--------------------------------\n` +
       `*Total: ₹${computedTotal.toFixed(2)}*\n` +
       `--------------------------------\n` +
-      `_Sent via Chocco Wheel Bakehouse_`;
+      `_Thanks for ordering from Chocco Wheel!_`;
 
     const generatedUrl = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(message)}`;
     setWhatsappUrl(generatedUrl);
@@ -148,11 +183,15 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       total: computedTotal,
     });
 
-    // Automatically navigate / route to WhatsApp
     try {
-      window.location.href = generatedUrl;
-    } catch {
-      // Fallback in restricted iframes
+      const waTab = window.open(generatedUrl, '_blank');
+      if (waTab) {
+        waTab.opener = null; // security: prevent reverse-tabnabbing
+      } else {
+        window.location.href = generatedUrl;
+      }
+    } catch (err) {
+      console.error('Unable to open WhatsApp automatically:', err);
     }
   };
 
@@ -160,7 +199,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs transition-opacity overflow-y-auto"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) closeModal();
       }}
     >
       <div className="relative w-full max-w-[540px] bg-white rounded-xl shadow-2xl p-6 sm:p-8 my-auto border border-neutral-200 transition-all text-[#1b1c1a]">
@@ -169,7 +208,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           {/* Close button on Top-Left matching image.png */}
           <button
             type="button"
-            onClick={onClose}
+            onClick={closeModal}
             className="absolute left-0 top-0 text-[#1b1c1a] hover:text-[#8d4d3f] p-1 text-2xl font-bold leading-none cursor-pointer focus:outline-none"
             aria-label="Close"
           >
@@ -223,7 +262,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </a>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={closeModal}
                 className="w-full py-2.5 px-4 text-sm font-medium text-[#504447] hover:text-[#1b1c1a] transition-colors cursor-pointer"
               >
                 Close Window

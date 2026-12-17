@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import contentData from './data/content.json';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -35,15 +35,35 @@ export default function App() {
   const [checkoutTargetItems, setCheckoutTargetItems] = useState<CheckoutItem[]>([]);
   const [checkoutPresetTotal, setCheckoutPresetTotal] = useState<number>(600.0);
 
+  // BUG FIX: track where the active checkout came from, so the basket is emptied
+  // only for cart orders (a "Buy Now" order must leave the basket untouched).
+  const [checkoutSource, setCheckoutSource] = useState<'cart' | 'single'>('single');
+
   // Toast feedback
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
 
   const showToast = (msg: string) => {
+    // BUG FIX: clear any pending dismissal so rapid successive toasts
+    // don't cancel each other out (previously an older timer would hide a newer toast).
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
     setToastMessage(msg);
-    setTimeout(() => {
+    toastTimerRef.current = window.setTimeout(() => {
       setToastMessage(null);
+      toastTimerRef.current = null;
     }, 3500);
   };
+
+  // BUG FIX: ensure no orphaned timer fires state updates after unmount.
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   // Add to Cart handler
   const handleAddToCart = (product: ProductItem) => {
@@ -99,20 +119,21 @@ export default function App() {
       },
     ]);
     setCheckoutPresetTotal(product.price);
+    setCheckoutSource('single');
     setIsCheckoutOpen(true);
   };
 
-  // Order from News Banner ("Grand Valrhona Chocco Wheel")
   const handleOrderNewsBanner = () => {
     setCheckoutTargetItems([
       {
         id: 999,
-        name: 'The Grand Valrhona Chocco Wheel (72h Brioche Crown)',
+        name: 'Shawarma Roll (72h Brioche Crown)',
         price: brand.newsBanner.price,
         qty: 1,
       },
     ]);
     setCheckoutPresetTotal(brand.newsBanner.price);
+    setCheckoutSource('single');
     setIsCheckoutOpen(true);
   };
 
@@ -121,6 +142,7 @@ export default function App() {
     setCheckoutTargetItems(cartItems);
     const sum = cartItems.reduce((acc, it) => acc + it.price * it.qty, 0);
     setCheckoutPresetTotal(sum || 600.0);
+    setCheckoutSource('cart');
     setIsCheckoutOpen(true);
   };
 
@@ -167,6 +189,7 @@ export default function App() {
               },
             ]);
             setCheckoutPresetTotal(brand.featuredProduct.price);
+            setCheckoutSource('single');
             setIsCheckoutOpen(true);
           }}
         />
@@ -225,6 +248,11 @@ export default function App() {
         defaultTotal={checkoutPresetTotal}
         onSuccess={({ name, branch, total }) => {
           showToast(`Order created for ${name} at ${branch} branch (₹${total.toFixed(2)})!`);
+          // BUG FIX: empty the basket only when the order was placed from the cart
+          // drawer, so the badge/items don't linger and invite a duplicate order.
+          if (checkoutSource === 'cart') {
+            setCartItems([]);
+          }
         }}
       />
 
