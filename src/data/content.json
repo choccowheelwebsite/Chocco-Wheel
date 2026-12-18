@@ -12,19 +12,19 @@
       "tag": "Chocco Wheel Signature Special",
       "title": "The Grand Announcement: High Protein Power Bowl",
       "description": "Fuel your day with our protein-packed bowl: tender grilled chicken, a sunny-side egg, fresh broccoli, carrots, and a squeeze of lime. Wholesome, filling, and freshly made to order across Palakkad.",
-      "price": 175.00,
+      "price": 175.0,
       "features": [
         "High Protein & Wholesome",
         "Freshly Made to Order",
         "Free Local Delivery within 3 km"
       ],
-      "image": "Image/Hot Food/High Protien.png"
+      "image": "/Image/Hot Food/High Protien.png"
     },
-    "heroImage": "Image/Hot Food/Shawarma Kuboos Roll.jpg",
+    "heroImage": "/Image/Hot Food/Shawarma Kuboos Roll.jpg",
     "featuredProduct": {
       "title": "Shawarma Kuboos Roll",
       "sub": "Crispy Chicken, Fresh Veggies & Signature Sauce",
-      "price": 100.00
+      "price": 100.0
     }
   },
   "branches": [
@@ -86,7 +86,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cheese",
-      "image": "Image/Extra Cheese Burger.jpg"
+      "image": "/Image/Extra Cheese Burger.jpg"
     },
     {
       "id": 102,
@@ -98,7 +98,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cheese",
-      "image": "Image/Extra Cheese Sandwich.jpg"
+      "image": "/Image/Extra Cheese Sandwich.jpg"
     },
     {
       "id": 103,
@@ -110,7 +110,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Black Forest.jpeg"
+      "image": "/Image/Cakes/Black Forest.jpeg"
     },
     {
       "id": 104,
@@ -122,7 +122,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Black Forest.jpeg"
+      "image": "/Image/Cakes/Black Forest.jpeg"
     },
     {
       "id": 105,
@@ -134,7 +134,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/White Forest.jpeg"
+      "image": "/Image/Cakes/White Forest.jpeg"
     },
     {
       "id": 106,
@@ -146,7 +146,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/White Forest.jpeg"
+      "image": "/Image/Cakes/White Forest.jpeg"
     },
     {
       "id": 107,
@@ -158,7 +158,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Red Velvet.jpeg"
+      "image": "/Image/Cakes/Red Velvet.jpeg"
     },
     {
       "id": 108,
@@ -170,7 +170,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Red Velvet.jpeg"
+      "image": "/Image/Cakes/Red Velvet.jpeg"
     },
     {
       "id": 109,
@@ -182,7 +182,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Nutty Bubbly.jpeg"
+      "image": "/Image/Cakes/Nutty Bubbly.jpeg"
     },
     {
       "id": 110,
@@ -194,7 +194,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Nutty Bubbly.jpeg"
+      "image": "/Image/Cakes/Nutty Bubbly.jpeg"
     },
     {
       "id": 111,
@@ -206,7 +206,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Choco Truffle.jpeg"
+      "image": "/Image/Cakes/Choco Truffle.jpeg"
     },
     {
       "id": 112,
@@ -218,7 +218,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Choco Truffle.jpeg"
+      "image": "/Image/Cakes/Choco Truffle.jpeg"
     },
     {
       "id": 113,
@@ -230,7 +230,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Vancho.jpeg"
+      "image": "/Image/Cakes/Vancho.jpeg"
     },
     {
       "id": 114,
@@ -242,7 +242,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Vancho.jpeg"
+      "image": "/Image/Cakes/Vancho.jpeg"
     },
     {
       "id": 115,
@@ -254,7 +254,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Choco Berry.jpeg"
+      "image": "/Image/Cakes/Choco Berry.jpeg"
     },
     {
       "id": 116,
@@ -266,7 +266,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Choco Berry.jpeg"
+      "image": "/Image/Cakes/Choco Berry.jpeg"
     },
     {
       "id": 117,
@@ -278,7 +278,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Choco Red.jpeg"
+      "image": "/Image/Cakes/Choco Red.jpeg"
     },
     {
       "id": 118,
@@ -290,7 +290,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Choco Red.jpeg"
+      "image": "/Image/Cakes/Choco Red.jpeg"
     },
     {
       "id": 119,
@@ -302,7 +302,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Choco Nuts.jpeg"
+      "image": "/Image/Cakes/Choco Nuts.jpeg"
     },
     {
       "id": 120,
@@ -314,7 +314,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Choco Nuts.jpeg"
+      "image": "/Image/Cakes/Choco Nuts.jpeg"
     },
     {
       "id": 121,
@@ -326,7 +326,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Caramel Fudge.jpeg"
+      "image": "/Image/Cakes/Caramel Fudge.jpeg"
     },
     {
       "id": 122,
@@ -338,7 +338,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Cakes",
-      "image": "image/Cakes/Caramel Fudge.jpeg"
+      "image": "/Image/Cakes/Caramel Fudge.jpeg"
     },
     {
       "id": 123,
@@ -350,7 +350,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Customized Cakes",
-      "image": "image/Special Cakes/Special Cake_step.jpeg"
+      "image": "/Image/Special Cakes/Special Cake_step.jpeg"
     },
     {
       "id": 124,
@@ -362,7 +362,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Customized Cakes",
-      "image": "image/Special Cakes/Special cake_panda.jpeg"
+      "image": "/Image/Special Cakes/Special cake_panda.jpeg"
     },
     {
       "id": 125,
@@ -374,7 +374,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Customized Cakes",
-      "image": "image/Special Cakes/Special Cake_Car.jpeg"
+      "image": "/Image/Special Cakes/Special Cake_Car.jpeg"
     },
     {
       "id": 126,
@@ -386,7 +386,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Customized Cakes",
-      "image": "image/Special Cakes/Special Cake_blue.jpeg"
+      "image": "/Image/Special Cakes/Special Cake_blue.jpeg"
     },
     {
       "id": 127,
@@ -398,7 +398,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Customized Cakes",
-      "image": "image/Special Cakes/Special Cake_avengers.jpeg"
+      "image": "/Image/Special Cakes/Special Cake_avengers.jpeg"
     },
     {
       "id": 128,
@@ -410,7 +410,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Customized Cakes",
-      "image": "image/Special Cakes/Special Cake dora.jpeg"
+      "image": "/Image/Special Cakes/Special Cake dora.jpeg"
     },
     {
       "id": 129,
@@ -422,7 +422,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Pastries",
-      "image": "Image/Pastries/Royal Falooda.jpg"
+      "image": "/Image/Pastries/Royal Falooda.jpg"
     },
     {
       "id": 130,
@@ -434,7 +434,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Pastries",
-      "image": "Image/Pastries/Triple Chocco Kunafa Bowl.jpeg"
+      "image": "/Image/Pastries/Triple Chocco Kunafa Bowl.jpeg"
     },
     {
       "id": 131,
@@ -446,7 +446,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Pastries",
-      "image": "Image/Pastries/Pista Kunafa Lotus Bowl.jpg"
+      "image": "/Image/Pastries/Pista Kunafa Lotus Bowl.jpg"
     },
     {
       "id": 132,
@@ -458,7 +458,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Pastries",
-      "image": "Image/Pastries/Fruit Salad.jpg"
+      "image": "/Image/Pastries/Fruit Salad.jpg"
     },
     {
       "id": 133,
@@ -470,7 +470,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Pastries",
-      "image": "Image/Pastries/Falooda.jpg"
+      "image": "/Image/Pastries/Falooda.jpg"
     },
     {
       "id": 134,
@@ -482,7 +482,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Pastries",
-      "image": "Image/Pastries/Cake Falooda.jpg"
+      "image": "/Image/Pastries/Cake Falooda.jpg"
     },
     {
       "id": 135,
@@ -494,7 +494,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Pastries",
-      "image": "Image/Pastries/Pista Kunafa Bowl.jpeg"
+      "image": "/Image/Pastries/Pista Kunafa Bowl.jpeg"
     },
     {
       "id": 136,
@@ -506,7 +506,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Pastries",
-      "image": "Image/Pastries/Milk Cake.jpeg"
+      "image": "/Image/Pastries/Milk Cake.jpeg"
     },
     {
       "id": 137,
@@ -518,7 +518,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Shawarma Kuboos Roll.jpg"
+      "image": "/Image/Hot Food/Shawarma Kuboos Roll.jpg"
     },
     {
       "id": 138,
@@ -530,7 +530,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Shawarma Kuboos Plate.jpg"
+      "image": "/Image/Hot Food/Shawarma Kuboos Plate.jpg"
     },
     {
       "id": 139,
@@ -542,7 +542,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Shawarma Stand.jpg"
+      "image": "/Image/Hot Food/Shawarma Stand.jpg"
     },
     {
       "id": 140,
@@ -554,7 +554,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Turkish Rumali Plate.jpeg"
+      "image": "/Image/Hot Food/Turkish Rumali Plate.jpeg"
     },
     {
       "id": 141,
@@ -566,7 +566,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Shawarma Stand.jpg"
+      "image": "/Image/Hot Food/Shawarma Stand.jpg"
     },
     {
       "id": 142,
@@ -578,7 +578,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Shawarma Stand.jpg"
+      "image": "/Image/Hot Food/Shawarma Stand.jpg"
     },
     {
       "id": 143,
@@ -590,7 +590,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Peri Peri Rumali Roll.jpg"
+      "image": "/Image/Hot Food/Peri Peri Rumali Roll.jpg"
     },
     {
       "id": 144,
@@ -602,7 +602,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Shawarma Stand.jpg"
+      "image": "/Image/Hot Food/Shawarma Stand.jpg"
     },
     {
       "id": 145,
@@ -614,7 +614,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Shawarma Stand.jpg"
+      "image": "/Image/Hot Food/Shawarma Stand.jpg"
     },
     {
       "id": 146,
@@ -626,7 +626,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Shawarma Stand.jpg"
+      "image": "/Image/Hot Food/Shawarma Stand.jpg"
     },
     {
       "id": 147,
@@ -638,7 +638,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Shawarma Loaded Fries.jpg"
+      "image": "/Image/Hot Food/Shawarma Loaded Fries.jpg"
     },
     {
       "id": 148,
@@ -650,7 +650,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Vegetable Sandwich.jpg"
+      "image": "/Image/Hot Food/Vegetable Sandwich.jpg"
     },
     {
       "id": 149,
@@ -662,7 +662,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Chicken Sandwich.jpg"
+      "image": "/Image/Hot Food/Chicken Sandwich.jpg"
     },
     {
       "id": 150,
@@ -674,7 +674,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Chicken Club Sandwich.jpg"
+      "image": "/Image/Hot Food/Chicken Club Sandwich.jpg"
     },
     {
       "id": 151,
@@ -686,7 +686,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Mexican Chicken Wrap.jpg"
+      "image": "/Image/Hot Food/Mexican Chicken Wrap.jpg"
     },
     {
       "id": 152,
@@ -698,7 +698,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Classic Vegetable Burger.jpg"
+      "image": "/Image/Hot Food/Classic Vegetable Burger.jpg"
     },
     {
       "id": 153,
@@ -710,7 +710,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Mini Chicken Burger.jpg"
+      "image": "/Image/Hot Food/Mini Chicken Burger.jpg"
     },
     {
       "id": 154,
@@ -722,7 +722,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Classic Chicken Burger.jpg"
+      "image": "/Image/Hot Food/Classic Chicken Burger.jpg"
     },
     {
       "id": 155,
@@ -734,7 +734,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Zinger Chicken Burger.jpg"
+      "image": "/Image/Hot Food/Zinger Chicken Burger.jpg"
     },
     {
       "id": 156,
@@ -746,7 +746,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Cheesy Burger Platter.jpg"
+      "image": "/Image/Hot Food/Cheesy Burger Platter.jpg"
     },
     {
       "id": 157,
@@ -758,7 +758,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/French Fries Medium.jpg"
+      "image": "/Image/Hot Food/French Fries Medium.jpg"
     },
     {
       "id": 158,
@@ -770,7 +770,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Dynamic Chicken Pops.jpg"
+      "image": "/Image/Hot Food/Dynamic Chicken Pops.jpg"
     },
     {
       "id": 159,
@@ -782,7 +782,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Zinger Chicken Cheese Loaded.jpg"
+      "image": "/Image/Hot Food/Zinger Chicken Cheese Loaded.jpg"
     },
     {
       "id": 160,
@@ -794,7 +794,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Chicken Cheese Loaded Fries.jpg"
+      "image": "/Image/Hot Food/Chicken Cheese Loaded Fries.jpg"
     },
     {
       "id": 161,
@@ -806,7 +806,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Fried Cheesy Chicken Momos.jpg"
+      "image": "/Image/Hot Food/Fried Cheesy Chicken Momos.jpg"
     },
     {
       "id": 162,
@@ -818,7 +818,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Fried Wings.jpg"
+      "image": "/Image/Hot Food/Fried Wings.jpg"
     },
     {
       "id": 163,
@@ -830,7 +830,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Dynamic Chicken Salad.jpeg"
+      "image": "/Image/Hot Food/Dynamic Chicken Salad.jpeg"
     },
     {
       "id": 164,
@@ -842,7 +842,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Italian Vegetable Pizza.jpg"
+      "image": "/Image/Hot Food/Italian Vegetable Pizza.jpg"
     },
     {
       "id": 165,
@@ -854,7 +854,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Italian Vegetable Pizza.jpg"
+      "image": "/Image/Hot Food/Italian Vegetable Pizza.jpg"
     },
     {
       "id": 166,
@@ -866,7 +866,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Classic Chicken Pizza.jpg"
+      "image": "/Image/Hot Food/Classic Chicken Pizza.jpg"
     },
     {
       "id": 167,
@@ -878,7 +878,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Classic Chicken Pizza.jpg"
+      "image": "/Image/Hot Food/Classic Chicken Pizza.jpg"
     },
     {
       "id": 168,
@@ -890,7 +890,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Mexican Chicken Pizza.jpg"
+      "image": "/Image/Hot Food/Mexican Chicken Pizza.jpg"
     },
     {
       "id": 169,
@@ -902,7 +902,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Mexican Chicken Pizza.jpg"
+      "image": "/Image/Hot Food/Mexican Chicken Pizza.jpg"
     },
     {
       "id": 170,
@@ -914,7 +914,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/Dynamic Chicken Salad.jpeg"
+      "image": "/Image/Hot Food/Dynamic Chicken Salad.jpeg"
     },
     {
       "id": 171,
@@ -926,7 +926,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Hot Foods",
-      "image": "Image/Hot Food/High Protien.png"
+      "image": "/Image/Hot Food/High Protien.png"
     },
     {
       "id": 172,
@@ -938,7 +938,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Frappuccino.jpg"
+      "image": "/Image/Beverages/Frappuccino.jpg"
     },
     {
       "id": 173,
@@ -950,7 +950,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Coffe Caramel Frappe.jpg"
+      "image": "/Image/Beverages/Coffe Caramel Frappe.jpg"
     },
     {
       "id": 174,
@@ -962,7 +962,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Chocolate Frappe.jpg"
+      "image": "/Image/Beverages/Chocolate Frappe.jpg"
     },
     {
       "id": 175,
@@ -974,7 +974,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Chilli Guava Soda.jpg"
+      "image": "/Image/Beverages/Chilli Guava Soda.jpg"
     },
     {
       "id": 176,
@@ -986,7 +986,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Green Mango Soda.jpg"
+      "image": "/Image/Beverages/Green Mango Soda.jpg"
     },
     {
       "id": 177,
@@ -998,7 +998,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Grape Soda.jpg"
+      "image": "/Image/Beverages/Grape Soda.jpg"
     },
     {
       "id": 178,
@@ -1010,7 +1010,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Avil Milk.jpg"
+      "image": "/Image/Beverages/Avil Milk.jpg"
     },
     {
       "id": 179,
@@ -1022,7 +1022,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Royal Avil Milk.jpg"
+      "image": "/Image/Beverages/Royal Avil Milk.jpg"
     },
     {
       "id": 180,
@@ -1034,7 +1034,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Blue Sea Mojito.jpg"
+      "image": "/Image/Beverages/Blue Sea Mojito.jpg"
     },
     {
       "id": 181,
@@ -1046,7 +1046,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Lemon Iced Tea.jpg"
+      "image": "/Image/Beverages/Lemon Iced Tea.jpg"
     },
     {
       "id": 182,
@@ -1058,7 +1058,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Passion Fruit Mojito.jpg"
+      "image": "/Image/Beverages/Passion Fruit Mojito.jpg"
     },
     {
       "id": 183,
@@ -1070,7 +1070,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Honey Mojito.jpg"
+      "image": "/Image/Beverages/Honey Mojito.jpg"
     },
     {
       "id": 184,
@@ -1082,7 +1082,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Vanilla Shake.jpg"
+      "image": "/Image/Beverages/Vanilla Shake.jpg"
     },
     {
       "id": 185,
@@ -1094,7 +1094,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Sharjah Shake.jpg"
+      "image": "/Image/Beverages/Sharjah Shake.jpg"
     },
     {
       "id": 186,
@@ -1106,7 +1106,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Strawberry Shake.jpg"
+      "image": "/Image/Beverages/Strawberry Shake.jpg"
     },
     {
       "id": 187,
@@ -1118,7 +1118,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Chikku Shake.jpg"
+      "image": "/Image/Beverages/Chikku Shake.jpg"
     },
     {
       "id": 188,
@@ -1130,7 +1130,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Oreo Shake.jpg"
+      "image": "/Image/Beverages/Oreo Shake.jpg"
     },
     {
       "id": 189,
@@ -1142,7 +1142,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Tender Coconut Shake.jpg"
+      "image": "/Image/Beverages/Tender Coconut Shake.jpg"
     },
     {
       "id": 190,
@@ -1154,7 +1154,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Avocado Shake.jpg"
+      "image": "/Image/Beverages/Avocado Shake.jpg"
     },
     {
       "id": 191,
@@ -1166,7 +1166,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Chocolate Shake.jpg"
+      "image": "/Image/Beverages/Chocolate Shake.jpg"
     },
     {
       "id": 192,
@@ -1178,7 +1178,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Mango Shake.jpg"
+      "image": "/Image/Beverages/Mango Shake.jpg"
     },
     {
       "id": 193,
@@ -1190,7 +1190,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Pineapple Juice.jpg"
+      "image": "/Image/Beverages/Pineapple Juice.jpg"
     },
     {
       "id": 194,
@@ -1202,7 +1202,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Grape Juice.jpg"
+      "image": "/Image/Beverages/Grape Juice.jpg"
     },
     {
       "id": 195,
@@ -1214,7 +1214,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Chikku Juice.jpg"
+      "image": "/Image/Beverages/Chikku Juice.jpg"
     },
     {
       "id": 196,
@@ -1226,7 +1226,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Avocado Juice.jpg"
+      "image": "/Image/Beverages/Avocado Juice.jpg"
     },
     {
       "id": 197,
@@ -1238,7 +1238,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Orange Juice.jpg"
+      "image": "/Image/Beverages/Orange Juice.jpg"
     },
     {
       "id": 198,
@@ -1250,7 +1250,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Guava Juice.jpg"
+      "image": "/Image/Beverages/Guava Juice.jpg"
     },
     {
       "id": 199,
@@ -1262,7 +1262,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Tender Coconut Juice.jpg"
+      "image": "/Image/Beverages/Tender Coconut Juice.jpg"
     },
     {
       "id": 200,
@@ -1274,7 +1274,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Beverages",
-      "image": "Image/Beverages/Mango Juice.jpg"
+      "image": "/Image/Beverages/Mango Juice.jpg"
     },
     {
       "id": 201,
@@ -1286,7 +1286,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Meet-CCO",
-      "image": "Image/Meet-CCO/കപ്പയും മീൻ കറിയും.jpg"
+      "image": "/Image/Meet-CCO/കപ്പയും മീൻ കറിയും.jpg"
     },
     {
       "id": 202,
@@ -1298,7 +1298,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Meet-CCO",
-      "image": "Image/Meet-CCO/പാൽ പത്തരിയും ബീഫും.jpg"
+      "image": "/Image/Meet-CCO/പാൽ പത്തരിയും ബീഫും.jpg"
     },
     {
       "id": 203,
@@ -1310,7 +1310,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Meet-CCO",
-      "image": "Image/Meet-CCO/Kappa beef mix.jpg"
+      "image": "/Image/Meet-CCO/Kappa beef mix.jpg"
     },
     {
       "id": 204,
@@ -1322,7 +1322,7 @@
       "rating": 5.0,
       "reviews": 0,
       "tag": "Meet-CCO",
-      "image": "Image/Meet-CCO/Bread stew.jpeg"
+      "image": "/Image/Meet-CCO/Bread stew.jpeg"
     },
     {
       "id": 205,
