@@ -74,7 +74,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 Your basket is currently empty.
               </p>
               <button
-                onClick={onClose}
+                onClick={() => {
+                  onClose();
+                  document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
                 className="mt-2 px-5 py-2 rounded-full bg-[#3c1828] text-[#fbf9f5] text-xs font-semibold hover:bg-[#8d4d3f] cursor-pointer"
               >
                 Browse Fresh Items

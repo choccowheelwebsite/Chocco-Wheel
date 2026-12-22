@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import contentData from './data/content.json';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -9,6 +9,49 @@ import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal, CheckoutItem } from './components/CheckoutModal';
 import { Footer } from './components/Footer';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
+
+const CART_STORAGE_KEY = 'choccoWheelCart';
+
+const buildCatalogIndex = (products: ProductItem[]) => {
+  const map = new Map<number, ProductItem>();
+  for (const p of products) map.set(p.id, p);
+  return map;
+};
+
+const sanitizeCartItems = (raw: unknown, catalog: Map<number, ProductItem>): CheckoutItem[] => {
+  if (!Array.isArray(raw)) return [];
+  const result: CheckoutItem[] = [];
+  for (const entry of raw) {
+    if (!entry || typeof entry !== 'object') continue;
+    const e = entry as Record<string, unknown>;
+    const id = typeof e.id === 'number' ? e.id : Number(e.id);
+    const qty = typeof e.qty === 'number' ? e.qty : Number(e.qty);
+    if (!Number.isFinite(id) || !Number.isFinite(qty) || qty <= 0) continue;
+
+    const product = catalog.get(id);
+    // Purge unknown/stale/non-catalog entries (prevents ghost items from returning).
+    if (!product) continue;
+
+    result.push({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      qty: Math.min(99, Math.max(1, Math.floor(qty))),
+      image: product.image,
+    });
+  }
+  return result;
+};
+
+const loadCart = (catalog: Map<number, ProductItem>): CheckoutItem[] => {
+  try {
+    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return [];
+    return sanitizeCartItems(JSON.parse(raw), catalog);
+  } catch {
+    return [];
+  }
+};
 
 export default function App() {
   const { brand, branches, categories, products } = contentData;
@@ -22,19 +65,13 @@ export default function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
 
-  // Cart state
-  const [cartItems, setCartItems] = useState<CheckoutItem[]>([
-    {
-      id: 1,
-      name: 'Belgian Dark Chocolate Ganache Cake',
-      price: 600.0,
-      qty: 1,
-    },
-  ]);
+  // Cart state (hydrated from localStorage, validated against live catalog).
+  const catalogIndex = useMemo(() => buildCatalogIndex(products as ProductItem[]), [products]);
+  const [cartItems, setCartItems] = useState<CheckoutItem[]>(() => loadCart(catalogIndex));
 
   // Specific item checkout (for Buy Now button) or Cart checkout
   const [checkoutTargetItems, setCheckoutTargetItems] = useState<CheckoutItem[]>([]);
-  const [checkoutPresetTotal, setCheckoutPresetTotal] = useState<number>(600.0);
+  const [checkoutPresetTotal, setCheckoutPresetTotal] = useState<number>(0);
 
   // BUG FIX: track where the active checkout came from, so the basket is emptied
   // only for cart orders (a "Buy Now" order must leave the basket untouched).
@@ -66,13 +103,44 @@ export default function App() {
     };
   }, []);
 
+  // Persist cart and purge stale/unknown items whenever catalog or cart changes.
+  useEffect(() => {
+    const sanitized = sanitizeCartItems(cartItems, catalogIndex);
+    const isSame =
+      sanitized.length === cartItems.length &&
+      sanitized.every((item, i) => {
+        const other = cartItems[i];
+        return (
+          other &&
+          item.id === other.id &&
+          item.qty === other.qty &&
+          item.name === other.name &&
+          item.price === other.price &&
+          item.image === other.image
+        );
+      });
+
+    if (!isSame) {
+      setCartItems(sanitized);
+      return;
+    }
+
+    try {
+      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(sanitized));
+    } catch {
+      // Storage may be unavailable; cart still works in-memory.
+    }
+  }, [cartItems, catalogIndex]);
+
   // Add to Cart handler
   const handleAddToCart = (product: ProductItem) => {
     setCartItems((prev) => {
       const existing = prev.find((item) => item.id === product.id);
       if (existing) {
         return prev.map((item) =>
-          item.id === product.id ? { ...item, qty: item.qty + 1 } : item
+          item.id === product.id
+            ? { ...item, qty: item.qty + 1, name: product.name, price: product.price, image: product.image }
+            : item
         );
       }
       return [
@@ -82,6 +150,7 @@ export default function App() {
           name: product.name,
           price: product.price,
           qty: 1,
+          image: product.image,
         },
       ];
     });
@@ -117,6 +186,7 @@ export default function App() {
         name: product.name,
         price: product.price,
         qty: 1,
+        image: product.image,
       },
     ]);
     setCheckoutPresetTotal(product.price);
@@ -131,6 +201,7 @@ export default function App() {
         name: 'High Protein Power Bowl',
         price: brand.newsBanner.price,
         qty: 1,
+        image: brand.newsBanner.image,
       },
     ]);
     setCheckoutPresetTotal(brand.newsBanner.price);
@@ -140,9 +211,14 @@ export default function App() {
 
   // Checkout from Cart Drawer
   const handleProceedCartCheckout = () => {
-    setCheckoutTargetItems(cartItems);
-    const sum = cartItems.reduce((acc, it) => acc + it.price * it.qty, 0);
-    setCheckoutPresetTotal(sum || 600.0);
+    const itemsSnapshot = cartItems.map((item) => ({ ...item }));
+    const sum = itemsSnapshot.reduce((acc, it) => acc + it.price * it.qty, 0);
+    if (itemsSnapshot.length === 0 || sum <= 0) {
+      showToast('Your basket is empty. Add items before checkout.');
+      return;
+    }
+    setCheckoutTargetItems(itemsSnapshot);
+    setCheckoutPresetTotal(sum);
     setCheckoutSource('cart');
     setIsCheckoutOpen(true);
   };
@@ -213,6 +289,7 @@ export default function App() {
                 name: brand.featuredProduct.title,
                 price: brand.featuredProduct.price,
                 qty: 1,
+                image: brand.heroImage,
               },
             ]);
             setCheckoutPresetTotal(brand.featuredProduct.price);
@@ -235,6 +312,7 @@ export default function App() {
           activeCategory={activeCategory}
           onSelectCategory={setActiveCategory}
           searchTerm={searchTerm}
+          onSearchChange={setSearchTerm}
           onClearSearch={() => setSearchTerm('')}
           onAddToCart={handleAddToCart}
           onBuyNow={handleBuyNow}
